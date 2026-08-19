@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motorcycle Count-Up Timer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2c3e50">
+</head>
+<body>
+  <div class="container">
+    <h1>🏍️ Count-Up Timer</h1>
+
+    <div class="input-group">
+      <label>Target Time:</label>
+      <input type="number" id="endHours" placeholder="HH" min="0" max="23" value="8">
+      <span>:</span>
+      <input type="number" id="endMinutes" placeholder="MM" min="0" max="59" value="0">
+    </div>
+
+    <div id="currentTime" class="small-text">Current: --:--:--</div>
+    <div id="display" class="time-display">--:--:--</div>
+    <div id="targetInfo" class="small-text2">Target: 08:00</div>
+
+    <div class="controls">
+      <button id="startBtn" class="btn primary">Start</button>
+      <button id="pauseBtn" class="btn secondary" disabled>Pause</button>
+      <button id="resetBtn" class="btn danger">Reset</button>
+    </div>
+
+    <div id="status" class="status">Ready • Tap Start to begin</div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js'));
+    }
+  </script>
+</body>
+</html>
