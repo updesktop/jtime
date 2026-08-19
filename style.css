@@ -31,7 +31,7 @@ input {
 }
 label { margin-right: 5px; }
 .time-display {
-  font-size: 2.8rem;
+  font-size: 3.8rem;
   font-weight: bold;
   text-align: center;
   padding: 25px;
@@ -39,6 +39,7 @@ label { margin-right: 5px; }
   border-radius: 10px;
   margin: 20px 0;
   letter-spacing: 2px;
+  color:red;
 }
 .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .btn {

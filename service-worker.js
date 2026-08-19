@@ -1,7 +1,8 @@
-const CACHE = 'bike-count-up-v2';
-const FILES = [
-  './index.html','./style.css','./app.js','./manifest.json','./icons/icon-192.png'
+const CACHE_NAME = 'bike-count-up-v2';
+const ASSETS = [
+  './','./index.html','./style.css','./app.js','./manifest.json','./icons/icon-192.png'
 ];
+/*
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(()=>self.skipWaiting()));
 });
@@ -10,4 +11,32 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));
+});
+*/
+// Install and cache files
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(ASSETS))
+      .catch(err => console.log('Cache error:', err))
+  );
+});
+
+// Remove old caches
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(keys => 
+      Promise.all(
+        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
+      )
+    )
+  );
+});
+
+// Serve from cache or network
+self.addEventListener('fetch', event => {
+  event.respondWith(
+    caches.match(event.request)
+      .then(cachedResponse => cachedResponse || fetch(event.request))
+  );
 });

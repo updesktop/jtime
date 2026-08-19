@@ -10,17 +10,22 @@
 </head>
 <body>
   <div class="container">
-    <h1>🏍️ Count-Up Timer</h1>
+    <h1>🏍️ Jeff Enad Timer</h1>
 
     <div class="input-group">
       <label>Target Time:</label>
-      <input type="number" id="endHours" placeholder="HH" min="0" max="23" value="8">
+      <input type="number" id="endHours" placeholder="HH" min="0" max="23" value="08">
       <span>:</span>
-      <input type="number" id="endMinutes" placeholder="MM" min="0" max="59" value="0">
+      <input type="number" id="endMinutes" placeholder="MM" min="0" max="59" value="00">
     </div>
 
-    <div id="currentTime" class="small-text">Current: --:--:--</div>
+    <hr>
+
+    <!--div id="currentTime" class="small-text">Current: --:--:--</div-->
+    <div id="clock" class="time-display" style="padding:0px;color:white;background:none;">00:00:00 AM</div>
+    
     <div id="display" class="time-display">--:--:--</div>
+    
     <div id="targetInfo" class="small-text2">Target: 08:00</div>
 
     <div class="controls">

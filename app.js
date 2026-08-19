@@ -1,6 +1,6 @@
 const endHoursInput = document.getElementById('endHours');
 const endMinutesInput = document.getElementById('endMinutes');
-const currentTimeEl = document.getElementById('currentTime');
+//const currentTimeEl = document.getElementById('currentTime');
 const targetInfoEl = document.getElementById('targetInfo');
 const display = document.getElementById('display');
 const startBtn = document.getElementById('startBtn');
@@ -60,8 +60,9 @@ function releaseWakeLock() { if (wakeLock) { wakeLock.release(); wakeLock = null
 // Update live current time (idle state)
 function updateLiveClock() {
   const now = new Date();
-  currentTimeEl.textContent = 'Current: ' + formatTime(now);
-  if (!running) display.textContent = formatTime(now);
+  const jjj='00:00:00';
+  //currentTimeEl.textContent = 'Current: ' + formatTime(now);
+  if (!running) display.textContent = jjj;
 }
 
 // Count-up logic
@@ -170,9 +171,29 @@ window.addEventListener('load', () => {
   Notification.requestPermission();
   updateLiveClock();
   liveClockInterval = setInterval(updateLiveClock, 1000);
+
+  // Run the function immediately once so the page doesn't show default placeholder numbers
+        updateClock();
+
+        // Call the updateClock function continuously every 1000ms (1 second)
+        setInterval(updateClock, 1000);
 });
 
 // Re-lock wake lock if returning to app
 document.addEventListener('visibilitychange', async () => {
   if (running && document.visibilityState === 'visible' && !wakeLock) await requestWakeLock();
 });
+
+function updateClock() {
+    // Get the current local system date and time
+    const now = new Date();
+    
+    // Format the time string automatically (e.g., "10:30:15 AM")
+    //const timeString = now.toLocaleTimeString();
+    const timeString = now.toLocaleTimeString('en-US', { hour12: false });
+    
+    // Update the DOM container element with the new time
+    document.getElementById('clock').textContent = timeString;
+}
+
+        
