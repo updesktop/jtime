@@ -43,8 +43,15 @@ function formatTimeHM(date) {
 // Speak text
 function speak(text) {
   if ('speechSynthesis' in window) {
+    //window.speechSynthesis.cancel();
+    //window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
     window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.volume = 1.0;   // 🔊 MAX VOLUME (0.0 to 1.0)
+    utter.rate = 1.05;    // Slightly clearer pace
+    utter.pitch = 1.1;    // Slightly higher, easier to hear
+    utter.volume = Math.min(Math.max(utter.volume, 0), 1); // Ensure max
+    window.speechSynthesis.speak(utter);
   }
 }
 
